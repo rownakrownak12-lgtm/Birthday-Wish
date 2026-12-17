@@ -1659,7 +1659,7 @@ input[type=date]{width:min(320px,90vw);min-height:56px;border-radius:18px;border
 (async()=>{try{
 const n=49;const datas=[];
 for(let i=0;i<n;i++){if(i===25){let t='';for(let j=0;j<3;j++){const r=await fetch('data25_'+j+'.txt');t+=await r.text();}datas.push(t);}else{const r=await fetch('data'+i+'.txt');datas.push(await r.text());}}
-document.querySelectorAll('img,audio,source').forEach(el=>{['src'].forEach(a=>{const v=el.getAttribute(a);if(v){const m=v.match(/__DATA_(\d+)__/);if(m){el.setAttribute(a,datas[+m[1]]);if(el.tagName==='AUDIO')el.load();}}});});
+document.querySelectorAll('img,audio,source').forEach(el=>{['src'].forEach(a=>{const v=el.getAttribute(a);if(v){const m=v.match(/__DATA_(\d+)__/);if(m){el.setAttribute(a,datas[+m[1]]);if(el.tagName==='AUDIO'){let d=datas[+m[1]];d=d.replace(/^data:[^;,]+/,'data:audio/mpeg');el.setAttribute(a,d);el.load();}}}});});
 document.querySelectorAll('[style]').forEach(el=>{const s=el.getAttribute('style');const m=s&&s.match(/__DATA_(\d+)__/);if(m)el.setAttribute('style',s.replace(/__DATA_\d+__/,datas[+m[1]]));});
 window.__datas=datas;
 }catch(e){console.error(e)}})();
